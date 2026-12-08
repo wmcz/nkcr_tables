@@ -183,9 +183,11 @@ class create_table:
         site = pywikibot.Site('wikidata', 'wikidata')
         original_maxlag = pywikibot.config.write_maxlag
         original_retries = pywikibot.config.max_retries
+        original_retry_max = pywikibot.config.retry_max
 
         for attempt in range(5):
             pywikibot.config.max_retries = 5
+            pywikibot.config.retry_max = 30
             if attempt >= 1:
                 # po prvním neúspěšném pokusu zapisujeme i přes hlášený maxlag
                 pywikibot.config.write_maxlag = None
@@ -216,6 +218,7 @@ class create_table:
             finally:
                 pywikibot.config.write_maxlag = original_maxlag
                 pywikibot.config.max_retries = original_retries
+                pywikibot.config.retry_max = original_retry_max
 
     def get_exist_pages(self, site):
         prefix = 'WikiProject Czech Republic/New authorities/'

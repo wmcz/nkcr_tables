@@ -7,8 +7,10 @@ import nkcrlib
 def save_with_maxlag_fallback(page):
     original_maxlag = pywikibot.config.write_maxlag
     original_retries = pywikibot.config.max_retries
+    original_retry_max = pywikibot.config.retry_max
     for attempt in range(5):
         pywikibot.config.max_retries = 5
+        pywikibot.config.retry_max = 30
         if attempt >= 1:
             # po prvním neúspěšném pokusu zapisujeme i přes hlášený maxlag
             pywikibot.config.write_maxlag = None
@@ -27,6 +29,7 @@ def save_with_maxlag_fallback(page):
         finally:
             pywikibot.config.write_maxlag = original_maxlag
             pywikibot.config.max_retries = original_retries
+            pywikibot.config.retry_max = original_retry_max
 
 
 actual_week_num_obj = datetime.datetime.now()
