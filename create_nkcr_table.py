@@ -185,10 +185,13 @@ class create_table:
         original_read_maxlag = pywikibot.config.read_maxlag
         original_retries = pywikibot.config.max_retries
         original_retry_max = pywikibot.config.retry_max
+        original_socket_timeout = pywikibot.config.socket_timeout
 
         for attempt in range(5):
             pywikibot.config.max_retries = 5
             pywikibot.config.retry_max = 30
+            # urllib3 posílá tělo POSTu s connect timeoutem, ~1 MB stránka se při zátěži nestihne
+            pywikibot.config.socket_timeout = (60, 120)
             if attempt >= 1:
                 # po prvním neúspěšném pokusu zapisujeme i přes hlášený maxlag
                 pywikibot.config.write_maxlag = None
@@ -222,6 +225,7 @@ class create_table:
                 pywikibot.config.read_maxlag = original_read_maxlag
                 pywikibot.config.max_retries = original_retries
                 pywikibot.config.retry_max = original_retry_max
+                pywikibot.config.socket_timeout = original_socket_timeout
 
     def get_exist_pages(self, site):
         prefix = 'WikiProject Czech Republic/New authorities/'

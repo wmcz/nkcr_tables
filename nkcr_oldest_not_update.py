@@ -9,9 +9,12 @@ def save_with_maxlag_fallback(page):
     original_read_maxlag = pywikibot.config.read_maxlag
     original_retries = pywikibot.config.max_retries
     original_retry_max = pywikibot.config.retry_max
+    original_socket_timeout = pywikibot.config.socket_timeout
     for attempt in range(5):
         pywikibot.config.max_retries = 5
         pywikibot.config.retry_max = 30
+        # urllib3 posílá tělo POSTu s connect timeoutem, velká stránka se při zátěži nestihne
+        pywikibot.config.socket_timeout = (60, 120)
         if attempt >= 1:
             # po prvním neúspěšném pokusu zapisujeme i přes hlášený maxlag
             pywikibot.config.write_maxlag = None
@@ -33,6 +36,7 @@ def save_with_maxlag_fallback(page):
             pywikibot.config.read_maxlag = original_read_maxlag
             pywikibot.config.max_retries = original_retries
             pywikibot.config.retry_max = original_retry_max
+            pywikibot.config.socket_timeout = original_socket_timeout
 
 
 actual_week_num_obj = datetime.datetime.now()
