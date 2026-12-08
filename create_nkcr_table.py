@@ -181,8 +181,12 @@ class create_table:
 
     def save_page(self, week_num, table, quiet = False):
         site = pywikibot.Site('wikidata', 'wikidata')
+        original_maxlag = pywikibot.config.write_maxlag
 
         for attempt in range(5):
+            if attempt >= 1:
+                # po prvním neúspěšném pokusu zapisujeme i přes hlášený maxlag
+                pywikibot.config.write_maxlag = None
             try:
                 page = pywikibot.Page(site, 'Wikidata:WikiProject Czech Republic/New authorities/' + self.year + '/' + str(week_num))
                 page.text = table
@@ -204,10 +208,11 @@ class create_table:
                         and not isinstance(e.reason, pywikibot.exceptions.MaxlagTimeoutError):
                     raise
                 if attempt < 4:
-                    print(f'MaxlagTimeoutError při ukládání, čekám 120s (pokus {attempt + 1}/5)')
-                    time.sleep(120)
+                    print(f'MaxlagTimeoutError při ukládání (pokus {attempt + 1}/5), zkouším znovu bez maxlag')
                 else:
                     print('MaxlagTimeoutError: všechny pokusy selhaly, stránka nebyla uložena')
+            finally:
+                pywikibot.config.write_maxlag = original_maxlag
 
     def get_exist_pages(self, site):
         prefix = 'WikiProject Czech Republic/New authorities/'

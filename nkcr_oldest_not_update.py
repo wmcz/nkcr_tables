@@ -3,6 +3,29 @@ import pywikibot
 import datetime
 import nkcrlib
 
+
+def save_with_maxlag_fallback(page):
+    original_maxlag = pywikibot.config.write_maxlag
+    for attempt in range(5):
+        if attempt >= 1:
+            # po prvním neúspěšném pokusu zapisujeme i přes hlášený maxlag
+            pywikibot.config.write_maxlag = None
+        try:
+            page.save()
+            return
+        except (pywikibot.exceptions.MaxlagTimeoutError, pywikibot.exceptions.OtherPageSaveError) as e:
+            # page.save() obaluje MaxlagTimeoutError do OtherPageSaveError
+            if isinstance(e, pywikibot.exceptions.OtherPageSaveError) \
+                    and not isinstance(e.reason, pywikibot.exceptions.MaxlagTimeoutError):
+                raise
+            if attempt < 4:
+                print(f'MaxlagTimeoutError při ukládání {page.title()} (pokus {attempt + 1}/5), zkouším znovu bez maxlag')
+            else:
+                print(f'MaxlagTimeoutError: všechny pokusy selhaly, {page.title()} nebyla uložena')
+        finally:
+            pywikibot.config.write_maxlag = original_maxlag
+
+
 actual_week_num_obj = datetime.datetime.now()
 actual_year = actual_week_num_obj.year
 actual_week_num = nkcrlib.get_week_num_to_download()
@@ -29,4 +52,4 @@ for page in exist_pages:
 
                 ''' + text
                 page.text = new_text
-                page.save()
+                save_with_maxlag_fallback(page)
