@@ -50,7 +50,7 @@ class create_table:
             'name': str(record_in_nkcr.name) + nkcrlib.create_nkcr_link(record_in_nkcr.aut),
             'birth_qs': birth_to_table,
             'death_qs': death_to_table,
-            'popis': record_in_nkcr.description,
+            'popis': record_in_nkcr.description or (record_in_nkcr.work or {}).get('note') or '',
             'akce': nkcrlib.create_search_link(nkcrlib.resolve_record_label(record_in_nkcr) or record_in_nkcr.name) + "&nbsp;/&nbsp;" + nkcrlib.create_quickstatements_link(
                 record_in_nkcr)
         }

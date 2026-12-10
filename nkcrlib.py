@@ -194,6 +194,8 @@ def resolve_record_label(record_in_nkcr):
         return record_in_nkcr.first_name + " " + record_in_nkcr.last_name
     except TypeError:
         pass
+    if record_in_nkcr.work is not None:
+        return record_in_nkcr.work['czech'] or record_in_nkcr.work['title']
     if record_in_nkcr.human or record_in_nkcr.aut.startswith("ph"):
         return record_in_nkcr.name
     return record_in_nkcr.geographicNameWithoutBrackets
@@ -215,7 +217,7 @@ def create_quickstatements_link(record_in_nkcr, force_qid = None, quickstatement
     if create_new:
         label = resolve_record_label(record_in_nkcr)
         link.set_label(label)
-        link.set_label(label, 'mul')
+        link.set_label(record_in_nkcr.work['title'] if record_in_nkcr.work is not None else label, 'mul')
         if (record_in_nkcr.human):
             link.set_gender(record_in_nkcr.aut, record_in_nkcr.name, record_in_nkcr.gender)
             link.set_human(record_in_nkcr.aut, record_in_nkcr.name, record_in_nkcr.human)
@@ -231,7 +233,7 @@ def create_quickstatements_link(record_in_nkcr, force_qid = None, quickstatement
         if missing_cs['description'] and record_in_nkcr.description:
             link.set_description(record_in_nkcr.description)
 
-    link.set_nkcr(record_in_nkcr.aut, record_in_nkcr.name)
+    link.set_nkcr(record_in_nkcr.aut, record_in_nkcr.work['title'] if record_in_nkcr.work is not None else record_in_nkcr.name)
     link.set_aliases(record_in_nkcr.aliases)
     link.set_date(record_in_nkcr.aut, link.BIRTH, record_in_nkcr.birth_to_quickstatements)
     link.set_date(record_in_nkcr.aut, link.DEATH, record_in_nkcr.death_to_quickstatements)

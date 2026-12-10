@@ -476,12 +476,17 @@
 			var al = flatAliases(model);
 			var nonLatin = al.filter(function (t) { return /[^\u0000-\u024F\u1E00-\u1EFF\s.,'‘’\-()]/.test(t); });
 			var latin = al.filter(function (t) { return nonLatin.indexOf(t) === -1; });
-			[model.labels.cs].concat(nonLatin, [model.labels.mul, model.labels.en], latin).forEach(function (t) {
-				if (!t) return;
+			function add(t) {
 				var k = t.toLowerCase();
 				if (seen[k]) return;
 				seen[k] = 1;
 				out.push(t);
+			}
+			[model.labels.cs].concat(nonLatin, [model.labels.mul, model.labels.en], latin).forEach(function (t) {
+				if (!t) return;
+				add(t);
+				// "Hanna P. Bagger" is on Wikidata often only as "Hanna Bagger".
+				add(t.replace(/([^\s.]{2,})(?:\s+\p{Lu}\.)+(?=\s+[^\s.]{2,})/gu, '$1'));
 			});
 			return out.slice(0, 6);
 		}

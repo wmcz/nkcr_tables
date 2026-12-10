@@ -244,6 +244,24 @@ class AutRecord(Record):
                 return 'woman'
         return None
 
+    def uniform_title(self) -> Optional[Dict[str, Optional[str]]]:
+        """
+        Returns the parts of a uniform title record (field 130): the original
+        title, the Czech title and the general note (667). The Czech title is the first variant title (430) of a Czech
+        expression; in other records 430 is just another spelling.
+        """
+        if '130' not in self or not self['130'].get('a'):
+            return None
+        language = self['130'].get('l')
+        czech = None
+        if language and language.lower() == 'česky':
+            czech = next((field.get('a') for field in self.get_fields('430') if field.get('a')), None)
+        return {
+            'title': self['130'].get('a').rstrip(' .'),
+            'czech': czech.rstrip(' .') if czech else None,
+            'note': self['667'].get('a') if '667' in self else None,
+        }
+
     def geographic_name_without_brackets(self) -> Optional[str]:
         """
         Returns the geographic name without brackets and 'Czechia'.

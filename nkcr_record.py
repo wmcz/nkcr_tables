@@ -29,6 +29,7 @@ class nkcr_record:
         self.city = record.mesto()
         self.gender = record.gender()
         self.human = self.gender is not None
+        self.work = record.uniform_title()
 
         self.birth_wd = ''
         self.death_wd = ''
@@ -85,6 +86,10 @@ class nkcr_record:
             self.wikilink_from_nkcr = ''
 
     def resolve_name(self):
+        if self.work is not None:
+            self.name = self.work['title']
+            if self.work['czech']:
+                self.name = self.work['czech'] + ' (' + self.work['title'] + ', česky)'
         if (self.status == 'správní celek'):
             self.name = self.city
 
