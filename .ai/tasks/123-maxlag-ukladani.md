@@ -25,3 +25,11 @@ Commity f06632b, 47bba9c, 276bf03, 848f6ad, c2fa48d (pushnuto na wmcz/nkcr_table
 - `nkcrlib`, `quickstatements`, `nkcr_record`, `wikitable` = HEAD; `autrecord`, `autxmlhandler` se liší (nedotčeno).
 - Zálohy: `~/new-authorities/{create_nkcr_table,nkcr_oldest_not_update}.py.bak-20261208`.
 - Po nasazení (~9:05) cron uložil `…/2026/48` v 9:46 (−65 560 B), tedy už s novým kódem.
+
+## Díla (pole 130) a „None“ v popisu (8d146a2, nasazeno na havel 10. 12.)
+- U českého vydání (130 `$l Česky`) je první 430 český label (Lcs), sloupec Jméno „český název (originál, česky)“,
+  originál bez tečky jde do Lmul a P1810. U jiných jazyků je 430 jen jiný pravopis, nepoužívá se.
+- Popis: 678, u děl fallback na 667; bez popisu prázdná buňka místo „None“.
+- Userscript hledá i jméno bez prostředních iniciál („Hanna P. Bagger“ → „Hanna Bagger“).
+- Na havel nahrány `autrecord.py` (byl tam ještě před refaktorem 954c7b0), `nkcr_record.py`, `nkcrlib.py`,
+  `create_nkcr_table.py`; všechny = HEAD 8d146a2. Zálohy `*.py.bak-20261210`.
