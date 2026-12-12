@@ -33,3 +33,11 @@ Commity f06632b, 47bba9c, 276bf03, 848f6ad, c2fa48d (pushnuto na wmcz/nkcr_table
 - Userscript hledá i jméno bez prostředních iniciál („Hanna P. Bagger“ → „Hanna Bagger“).
 - Na havel nahrány `autrecord.py` (byl tam ještě před refaktorem 954c7b0), `nkcr_record.py`, `nkcrlib.py`,
   `create_nkcr_table.py`; všechny = HEAD 8d146a2. Zálohy `*.py.bak-20261210`.
+- Kontrola 11. 12.: `…/2026/48` uložena s novým formátem (u `unn20261316999` „Biblické příběhy pro děti
+  (Children's Bible stories, česky)“); další běhy cronu bez revize, obsah se neměnil.
+
+## Žánr/forma (pole 155) – „None“ v názvu (58853e3, nasazeno na havel 12. 12.)
+- `fd` záznamy mají název v 155 (`fd1317508` „pamětní knihy“), `AutRecord.name()` ho nečetl → „None“ ve sloupci Jméno.
+- 155 přidáno do seznamu polí v `name()`; na exportu týdne 48 má všech 795 záznamů název.
+- Na havel nahrán `autrecord.py` (= HEAD 58853e3), záloha `autrecord.py.bak-20261212`.
+- Cron uložil `…/2026/48` 12. 12. v 11:32 s „pamětní knihy“, na stránce už žádné „None“.
