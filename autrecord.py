@@ -19,9 +19,9 @@ class AutRecord(Record):
     def name(self) -> Optional[str]:
         """
         Returns the name of the record from various fields.
-        Searches fields 100, 110, 111, 150, 151, 130, and 240 for the name.
+        Searches fields 100, 110, 111, 150, 151, 155, 130, and 240 for the name.
         """
-        for tag in ['100', '110', '111', '150', '151', '130', '240']:
+        for tag in ['100', '110', '111', '150', '151', '155', '130', '240']:
             if tag in self:
                 if 'a' in self[tag]:
                     name = self[tag]['a']
